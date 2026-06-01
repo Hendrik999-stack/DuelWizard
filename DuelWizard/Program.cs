@@ -45,4 +45,20 @@ public class Wizard
         Console.WriteLine($"Sisa Energi {wizardLawanobj.Name} adalah {wizardLawanobj.Energy} \n");
     }
 
+
+    public void Heal()
+    {
+        if (Energy < 100)
+        {
+            Energy += 5;
+            if (Energy > 100)
+                Console.WriteLine($"{Name} melakukan heal! Energi sekarang: {Energy}");
+        }
+        else
+        {
+            Energy = 100;
+            Console.WriteLine($"{Name} sudah mencapai maximal.");
+        }
+    }
+
 }
