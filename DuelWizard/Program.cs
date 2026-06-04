@@ -1,5 +1,5 @@
-﻿Wizard wizardA = new Wizard("Harley", 20);
-Wizard wizardB = new Wizard("Eudora", 30);
+﻿Wizard wizardA = new Wizard("Gojo", 20);
+Wizard wizardB = new Wizard("sukuna", 30);
 
 Console.WriteLine("Pertarungan Dimulai!!!\n");
 wizardA.ShowStats();
@@ -13,52 +13,60 @@ wizardB.Attack(wizardA);
 Console.WriteLine("Pertarungan Berakhir!!!\n");
 wizardA.ShowStats();
 wizardB.ShowStats();
-
 public class Wizard
 {
-    // Deklarasi Field
-   public string Name;
+    public string Name;
     public int Energy;
     public int Damage;
 
-    // Deklarasi constructor
+
+    // deklarasi construktor
     public Wizard(string name, int damage)
     {
         Name = name;
-        Energy = 100;
+        Energy = 50;
         Damage = damage;
 
+
+
     }
+
 
 
     public void ShowStats()
     {
         Console.WriteLine("Statistik Wizard");
-        Console.WriteLine($"Nama: {Name}, Energi: {Energy} \n");
+        Console.WriteLine($"Nama: {Name}, Energy: {Energy} \n");
+
+
     }
 
     public void Attack(Wizard wizardLawanobj)
     {
-        //Mengurangi energi wizardLawanobj sebesar Damage
-        wizardLawanobj.Energy -= Damage;
-        Console.WriteLine($"{Name} menyerang {wizardLawanobj.Name}");
+        wizardLawanobj.Energy -= Energy;
+        Console.WriteLine($"{Name} Menyerang{wizardLawanobj}");
         Console.WriteLine($"Sisa Energi {wizardLawanobj.Name} adalah {wizardLawanobj.Energy} \n");
     }
-
 
     public void Heal()
     {
         if (Energy < 100)
         {
             Energy += 5;
-            if (Energy > 100)
-                Console.WriteLine($"{Name} melakukan heal! Energi sekarang: {Energy}");
+            Console.WriteLine($"{Name} melakukan heal! Energi {Energy}");
         }
         else
         {
             Energy = 100;
-            Console.WriteLine($"{Name} sudah mencapai maximal.");
+            Console.WriteLine("Sudah Mencapi Maximal");
         }
-    }
 
+
+
+
+
+
+
+
+    }
 }
